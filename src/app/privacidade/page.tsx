@@ -25,6 +25,10 @@ const sections = [
     body: "Ao entrar no grupo, seu número de telefone e nome de perfil ficam visíveis conforme as regras do próprio WhatsApp. Não usamos esses dados para contato individual nem os compartilhamos com terceiros. Você pode sair do grupo a qualquer momento.",
   },
   {
+    title: "Nomes de membros no site",
+    body: "A página inicial mostra o nome de alguns membros do grupo que autorizaram essa exibição. Mostramos apenas o nome, sem telefone nem foto. Quem quiser retirar o nome pode pedir pelo e-mail abaixo.",
+  },
+  {
     title: "Links de afiliado",
     body: "Os links divulgados levam a lojas de terceiros, como Shopee e Mercado Livre, e podem gerar comissão para nós, sem custo adicional para você. A compra e o tratamento dos seus dados nessas lojas seguem as políticas de cada uma.",
   },

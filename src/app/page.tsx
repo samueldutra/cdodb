@@ -16,7 +16,9 @@ import {
 } from "@/components/icons";
 import { ExitBanner } from "@/components/ExitBanner";
 import { JoinButton } from "@/components/JoinButton";
+import { MemberToast } from "@/components/MemberToast";
 import { StickyCta } from "@/components/StickyCta";
+import { members } from "@/content/members";
 import { brl, discount, offers } from "@/content/offers";
 import { site } from "@/lib/site";
 
@@ -316,6 +318,7 @@ export default function Home() {
       </footer>
 
       <StickyCta />
+      <MemberToast names={members} />
       <ExitBanner />
     </>
   );

@@ -5,8 +5,8 @@
 | Caminho | Conteúdo |
 |---|---|
 | `src/app/` | Rotas: `/`, `/privacidade`, `/entrar`, `robots`, ícone |
-| `src/components/` | Componentes; os interativos são `JoinButton`, `StickyCta` e `ExitBanner` |
-| `src/content/` | Ofertas e marcas exibidas |
+| `src/components/` | Componentes; os interativos são `JoinButton`, `StickyCta`, `ExitBanner` e `MemberToast` |
+| `src/content/` | Ofertas, marcas e nomes de membros exibidos |
 | `src/lib/` | Dados do site e envio de eventos |
 | `eslint-rules/`, `scripts/` | Regras locais de lint e seu autoteste |
 
@@ -28,4 +28,4 @@ Vercel (hospedagem e Edge Config), Cloudflare (DNS e e-mail), Google Analytics 4
 
 ## Dados
 
-Não há banco nem formulário. A coleta é a de analytics descrita em `/privacidade`. Não há banner de consentimento; se isso atende à LGPD é uma avaliação jurídica ainda não feita.
+Não há banco nem formulário. A coleta é a de analytics descrita em `/privacidade`; a home também exibe nomes de membros que autorizaram. Não há banner de consentimento; se isso atende à LGPD é uma avaliação jurídica ainda não feita.

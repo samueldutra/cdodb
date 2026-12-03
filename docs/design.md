@@ -14,11 +14,13 @@ Identidade de barbearia: fundo escuro, dourado, listras diagonais e verde do Wha
 
 `Cta`, `Reassurances` e `SectionTitle` em `src/app/page.tsx`; ícones SVG em `src/components/icons.tsx`. Não há biblioteca de UI.
 
+`MemberToast` mostra um membro por vez ("faz parte do Clube"), em ciclo, e pode ser fechado. Nomes em `src/content/members.ts`: só membros que autorizaram (confirmado pelo responsável em 2026-12-03 para os cinco atuais), sem horário nem texto que sugira entrada recente. A política de privacidade descreve a exibição.
+
 ## Acessibilidade a preservar
 
 - Contraste dos textos claros da prévia do grupo.
 - Foco visível nos botões principais.
-- Barra fixa oculta com `inert`.
+- Barra fixa e aviso de membros ocultos com `inert`.
 - Banner de saída em `<dialog>`, com título associado e botão de fechar.
 - `prefers-reduced-motion` desliga o brilho, a faixa de marcas e a rolagem suave.
 - Aviso de link indisponível com `role="alert"`.
