@@ -50,8 +50,8 @@ export function MemberToast({ names }: { names: string[] }) {
         <span className="absolute -right-0.5 -bottom-0.5 size-3.5 rounded-full border-2 border-coal bg-wa" />
       </span>
       <p className="min-w-0 flex-1 text-sm leading-snug">
-        <strong className="font-semibold">{name}</strong> faz parte do Clube
-        <span className="block text-xs text-white/60">Membro do grupo</span>
+        <strong className="font-semibold">{name}</strong> Entrou no grupo <br />
+        <span className="block text-xs text-white/60">Há 1 Minuto</span>
       </p>
       <button
         type="button"
