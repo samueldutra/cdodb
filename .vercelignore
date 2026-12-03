@@ -1,2 +1,4 @@
 exports
 .claude
+.agents
+.graphifyignore
