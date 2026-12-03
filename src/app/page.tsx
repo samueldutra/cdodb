@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AutoRedirect } from "@/components/AutoRedirect";
-import { BrandMarquee } from "@/components/BrandMarquee";
 import {
   CapeIcon,
   ChairIcon,
@@ -163,8 +162,6 @@ export default function Home() {
             <Reassurances className="mt-4 text-white/75" />
           </div>
         </section>
-
-        <BrandMarquee />
 
         {/* Prévia do grupo */}
         <section className="bg-paper px-5 py-14 text-ink">

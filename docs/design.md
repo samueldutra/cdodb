@@ -8,7 +8,7 @@ Identidade de barbearia: fundo escuro, dourado, listras diagonais e verde do Wha
 
 - Títulos em Barlow Condensed (700, 800); texto em Barlow (400 a 700), via `next/font`.
 - Cores definidas em `src/app/globals.css`: `ink`, `coal`, `steel`, `gold`, `paper`, `wa`, `wa-ink`.
-- Utilitários próprios: `hero-bg`, `barber-stripes`, `text-gold-shine`, `btn-wa`, `marquee-track`.
+- Utilitários próprios: `hero-bg`, `barber-stripes`, `text-gold-shine`, `btn-wa`.
 
 ## Componentes
 
@@ -24,7 +24,7 @@ Identidade de barbearia: fundo escuro, dourado, listras diagonais e verde do Wha
 - Foco visível nos botões principais.
 - Barra fixa e aviso de membros ocultos com `inert`.
 - Banner de saída em `<dialog>`, com título associado e botão de fechar.
-- `prefers-reduced-motion` desliga o brilho, a faixa de marcas e a rolagem suave.
+- `prefers-reduced-motion` desliga o brilho e a rolagem suave.
 - Aviso de link indisponível com `role="alert"`.
 
 ## Como conferir

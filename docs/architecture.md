@@ -6,7 +6,7 @@
 |---|---|
 | `src/app/` | Rotas: `/`, `/privacidade`, `/entrar`, `robots`, ícone |
 | `src/components/` | Componentes; os interativos são `JoinButton`, `AutoRedirect`, `StickyCta`, `ExitBanner` e `MemberToast` |
-| `src/content/` | Ofertas, marcas e nomes de membros exibidos |
+| `src/content/` | Ofertas e nomes de membros exibidos |
 | `src/lib/` | Dados do site, envio de eventos e fluxo de entrada (`join.ts`) |
 | `eslint-rules/`, `scripts/` | Regras locais de lint e seu autoteste |
 
