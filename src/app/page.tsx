@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AutoRedirect } from "@/components/AutoRedirect";
 import { BrandMarquee } from "@/components/BrandMarquee";
 import {
   CapeIcon,
@@ -317,6 +318,7 @@ export default function Home() {
         </p>
       </footer>
 
+      <AutoRedirect />
       <StickyCta />
       <MemberToast names={members} />
       <ExitBanner />

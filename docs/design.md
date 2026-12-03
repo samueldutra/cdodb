@@ -14,6 +14,8 @@ Identidade de barbearia: fundo escuro, dourado, listras diagonais e verde do Wha
 
 `Cta`, `Reassurances` e `SectionTitle` em `src/app/page.tsx`; ícones SVG em `src/components/icons.tsx`. Não há biblioteca de UI.
 
+`AutoRedirect` mostra no topo a contagem da entrada automática, com botão de cancelar.
+
 `MemberToast` mostra um membro por vez ("faz parte do Clube"), em ciclo, e pode ser fechado. Nomes em `src/content/members.ts`: só membros que autorizaram (confirmado pelo responsável em 2026-12-03 para os cinco atuais), sem horário nem texto que sugira entrada recente. A política de privacidade descreve a exibição.
 
 ## Acessibilidade a preservar

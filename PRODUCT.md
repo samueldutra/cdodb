@@ -12,6 +12,7 @@ Gratuito para o participante. A receita vem de comissão de afiliado; a página 
 
 - Landing page: chamada principal, marcas, prévia ilustrativa de mensagem, categorias, como funciona, perguntas frequentes e chamada final.
 - Botões de entrada que passam por `/entrar`, com barra fixa no celular e banner de saída.
+- Entrada automática opcional por `/?redirect=1`, com contagem de 2 segundos, opção de cancelar e evento `Lead`.
 - Aviso com o nome de membros que autorizaram aparecer.
 - Medição com Google Analytics 4 e Pixel da Meta, quando configurados.
 - Política de privacidade em `/privacidade`.
