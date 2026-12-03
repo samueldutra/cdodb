@@ -115,6 +115,15 @@ export default function Home() {
   return (
     <>
       <main className="pb-20 sm:pb-0">
+        {/* Só aparece quando /entrar redireciona para #grupo-indisponivel (CSS :target, sem JavaScript). */}
+        <p
+          id="grupo-indisponivel"
+          role="alert"
+          className="hidden bg-gold px-5 py-4 text-center font-semibold text-ink target:block"
+        >
+          O link do grupo está temporariamente indisponível. Tente de novo em alguns minutos.
+        </p>
+
         {/* Hero */}
         <section className="hero-bg relative overflow-hidden border-b border-gold/30 px-5 pt-7 pb-12">
           <div aria-hidden className="barber-stripes absolute inset-x-0 top-0 h-1.5" />

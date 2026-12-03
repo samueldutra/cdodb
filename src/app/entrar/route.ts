@@ -33,7 +33,7 @@ export async function GET(request: NextRequest) {
 
   const groupUrl = await resolveGroupUrl();
 
-  const target = groupUrl ?? new URL("/?grupo=indisponivel", request.url);
+  const target = groupUrl ?? new URL("/?grupo=indisponivel#grupo-indisponivel", request.url);
   if (!groupUrl) {
     console.error("[entrar] link do grupo não configurado ou inválido");
   }

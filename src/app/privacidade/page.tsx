@@ -14,7 +14,7 @@ const sections = [
   },
   {
     title: "Quais dados coletamos",
-    body: "Este site não tem cadastro nem formulário. Coletamos apenas dados de navegação (como páginas visitadas, cliques no botão de entrada, tipo de dispositivo e origem do acesso) por meio de cookies, do Google Analytics (via Google Tag Manager) e do Pixel da Meta.",
+    body: "Este site não tem cadastro nem formulário. Coletamos apenas dados de navegação (como páginas visitadas, cliques no botão de entrada, tipo de dispositivo e origem do acesso) por meio de cookies, do Google Analytics e do Pixel da Meta.",
   },
   {
     title: "Para que usamos",
