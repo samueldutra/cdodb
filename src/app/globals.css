@@ -83,20 +83,3 @@ body {
     scroll-behavior: auto;
   }
 }
-
-/* Faixa de marcas rolando sem parar (a lista é renderizada duas vezes) */
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee-track {
-  animation: marquee 28s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-  }
-}

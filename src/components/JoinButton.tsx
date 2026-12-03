@@ -1,13 +1,7 @@
 "use client";
 
 import type { MouseEvent, ReactNode } from "react";
-import { trackEvent } from "@/lib/analytics";
-
-declare global {
-  interface Window {
-    fbq?: (...args: unknown[]) => void;
-  }
-}
+import { trackJoin } from "@/lib/join";
 
 type Props = {
   /** Onde o botão está na página (vai no evento, para comparar posições). */
@@ -22,25 +16,7 @@ type Props = {
  */
 export function JoinButton({ placement, className, children }: Props) {
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
-    const eventId =
-      typeof crypto !== "undefined" && "randomUUID" in crypto
-        ? crypto.randomUUID()
-        : String(Date.now());
-
-    const params = new URLSearchParams(window.location.search);
-    params.set("pos", placement);
-    params.set("eid", eventId);
-    event.currentTarget.href = `/entrar?${params.toString()}`;
-
-    // Evento do Google Analytics (GA4).
-    trackEvent("entrar_grupo", { placement, event_id: eventId });
-
-    window.fbq?.(
-      "track",
-      "Lead",
-      { content_name: "grupo_whatsapp", content_category: placement },
-      { eventID: eventId },
-    );
+    event.currentTarget.href = trackJoin(window.location.search, placement);
   }
 
   return (
