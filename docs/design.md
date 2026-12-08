@@ -16,13 +16,11 @@ Identidade de barbearia: fundo escuro, dourado, listras diagonais e verde do Wha
 
 `AutoRedirect` mostra no topo a contagem da entrada automática, com botão de cancelar.
 
-`MemberToast` mostra um membro por vez ("faz parte do Clube"), em ciclo, e pode ser fechado. Nomes em `src/content/members.ts`: só membros que autorizaram (confirmado pelo responsável em 2026-12-03 para os cinco atuais), sem horário nem texto que sugira entrada recente. A política de privacidade descreve a exibição.
-
 ## Acessibilidade a preservar
 
 - Contraste dos textos claros da prévia do grupo.
 - Foco visível nos botões principais.
-- Barra fixa e aviso de membros ocultos com `inert`.
+- Barra fixa oculta com `inert`.
 - Banner de saída em `<dialog>`, com título associado e botão de fechar.
 - `prefers-reduced-motion` desliga o brilho e a rolagem suave.
 - Aviso de link indisponível com `role="alert"`.
