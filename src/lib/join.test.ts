@@ -28,23 +28,31 @@ describe("trackJoin", () => {
   });
 
   it("dispara o Lead com o mesmo ID enviado ao /entrar", () => {
-    const url = new URL(trackJoin("?redirect=1&utm_source=ig", "auto"), "https://exemplo.test");
+    const url = new URL(trackJoin("?utm_source=ig", "hero"), "https://exemplo.test");
     const eventId = url.searchParams.get("eid");
 
     expect(url.pathname).toBe("/entrar");
-    expect(url.searchParams.get("pos")).toBe("auto");
+    expect(url.searchParams.get("pos")).toBe("hero");
     expect(url.searchParams.get("utm_source")).toBe("ig");
-    expect(url.searchParams.has("redirect")).toBe(false);
     expect(fbq).toHaveBeenCalledExactlyOnceWith(
       "track",
       "Lead",
-      { content_name: "grupo_whatsapp", content_category: "auto" },
+      { content_name: "grupo_whatsapp", content_category: "hero" },
       { eventID: eventId },
     );
     expect(gtag).toHaveBeenCalledExactlyOnceWith("event", "entrar_grupo", {
-      placement: "auto",
+      placement: "hero",
       event_id: eventId,
     });
+  });
+
+  it("na entrada automática não dispara o Lead, só o GA4", () => {
+    const url = new URL(trackJoin("?redirect=1&utm_source=ig", "auto"), "https://exemplo.test");
+
+    expect(url.searchParams.get("pos")).toBe("auto");
+    expect(url.searchParams.has("redirect")).toBe(false);
+    expect(fbq).not.toHaveBeenCalled();
+    expect(gtag).toHaveBeenCalledOnce();
   });
 });
 

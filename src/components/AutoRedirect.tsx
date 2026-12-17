@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { startCountdown, trackJoin, wantsAutoRedirect, withoutAutoParam } from "@/lib/join";
+import { AUTO_PLACEMENT, startCountdown, trackJoin, wantsAutoRedirect, withoutAutoParam } from "@/lib/join";
 
 const SECONDS = 2;
 
@@ -12,8 +12,8 @@ function dropAutoParam() {
 }
 
 /**
- * Entrada automática: só com /?redirect=1. Conta SECONDS, dispara o evento Lead
- * e leva para /entrar. Tocar em um botão de entrada ou em "Cancelar" interrompe.
+ * Entrada automática: só com /?redirect=1. Conta SECONDS, registra a
+ * entrada no GA4 (sem Lead) e leva para /entrar. Tocar em um botão de entrada ou em "Cancelar" interrompe.
  * Lê a URL no navegador, para a home continuar estática.
  */
 export function AutoRedirect() {
@@ -32,7 +32,7 @@ export function AutoRedirect() {
       onTick: setRemaining,
       onFire() {
         fired = true;
-        target = trackJoin(window.location.search, "auto");
+        target = trackJoin(window.location.search, AUTO_PLACEMENT);
         setRemaining(0);
       },
       onLeave() {
@@ -52,7 +52,7 @@ export function AutoRedirect() {
       const target = event.target as Element | null;
       if (!target?.closest("a[data-placement]")) return;
       if (fired) {
-        // O Lead já saiu e a página está indo embora: não registrar duas vezes.
+        // A entrada já foi registrada e a página está indo embora: não registrar duas vezes.
         event.preventDefault();
         event.stopPropagation();
       } else {

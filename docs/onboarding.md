@@ -17,10 +17,9 @@ Node 24 (em `.nvmrc`) e npm. O Vitest 5 aceita `^22.12.0`, `^24.0.0` ou `>=26.0.
 |---|---|
 | `WHATSAPP_GROUP_URL` | `/entrar` mostra o aviso de indisponível |
 | `NEXT_PUBLIC_GA_ID` | GA4 desligado |
-| `NEXT_PUBLIC_META_PIXEL_ID` | Pixel desligado |
 | `EDGE_CONFIG` | Edge Config não é consultado |
 
-Em desenvolvimento, deixe os IDs de analytics vazios para não enviar eventos.
+Em desenvolvimento, deixe `NEXT_PUBLIC_GA_ID` vazio para não enviar eventos. O ID do Pixel fica em `src/lib/site.ts` e só é usado no deploy de produção da Vercel.
 
 ## Recuperação
 

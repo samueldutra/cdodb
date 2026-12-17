@@ -16,7 +16,7 @@
 2. `src/app/entrar/route.ts` lê o link no Edge Config (`whatsappGroupUrl`) e, na falta, em `WHATSAPP_GROUP_URL`.
 3. Link válido: 302 para o convite. Caso contrário: 302 para `/?grupo=indisponivel#grupo-indisponivel`, e a home mostra o aviso com CSS `:target`.
 
-Entrada automática: com `/?redirect=1`, `AutoRedirect` lê o parâmetro no navegador, conta 2 segundos, dispara os mesmos eventos com posição `auto`, espera 500 ms e vai para `/entrar`. Tocar em um botão de entrada ou em "Cancelar" interrompe. O parâmetro sai do endereço antes da saída, para voltar ou recarregar não redirecionar de novo. O `Lead` automático conta também quem não tocou em nada, e o envio não é garantido se o `fbevents.js` não tiver carregado a tempo.
+Entrada automática: com `/?redirect=1`, `AutoRedirect` lê o parâmetro no navegador, conta 2 segundos, dispara só o `entrar_grupo` (GA4) com posição `auto`, espera 500 ms e vai para `/entrar`. Tocar em um botão de entrada ou em "Cancelar" interrompe. O parâmetro sai do endereço antes da saída, para voltar ou recarregar não redirecionar de novo. O `Lead` não sai aqui: os anúncios otimizam por ele, e contar quem não tocou em nada piora a entrega.
 
 Comportamento a conhecer: a variável de ambiente só é usada se o Edge Config não existir, falhar ou não tiver a chave. Um valor **inválido** no Edge Config leva ao aviso, mesmo com a variável correta. Um valor que não seja texto causaria erro 500.
 
@@ -26,7 +26,7 @@ Comportamento a conhecer: a variável de ambiente só é usada se o Edge Config 
 
 ## Serviços externos
 
-Vercel (hospedagem e Edge Config), Cloudflare (DNS e e-mail), Google Analytics 4, Pixel da Meta e WhatsApp. GA4 e Pixel só carregam com o ID definido, e os scripts externos são baixados depois do evento `load`.
+Vercel (hospedagem e Edge Config), Cloudflare (DNS e e-mail), Google Analytics 4, Pixel da Meta e WhatsApp. O GA4 só carrega com o ID definido e o Pixel (`metaPixelId` em `src/lib/site.ts`), só no deploy de produção; e os scripts externos são baixados depois do evento `load`.
 
 ## Dados
 

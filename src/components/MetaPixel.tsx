@@ -1,14 +1,14 @@
 import Script from "next/script";
+import { site } from "@/lib/site";
 
 /**
  * Pixel da Meta. O stub do fbq roda na hora (eventos ficam na fila) e o
- * fbevents.js só é baixado depois do evento load. Só é carregado quando
- * NEXT_PUBLIC_META_PIXEL_ID está definido, então em desenvolvimento (sem a
- * variável) nada é enviado.
+ * fbevents.js só é baixado depois do evento load. Só é carregado no deploy de
+ * produção da Vercel, então desenvolvimento e previews não enviam nada.
  */
 export function MetaPixel() {
-  const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
-  if (!pixelId || !/^\d+$/.test(pixelId)) return null;
+  if (process.env.VERCEL_ENV !== "production") return null;
+  const pixelId = site.metaPixelId;
 
   return (
     <>
